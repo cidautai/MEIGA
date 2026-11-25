@@ -99,13 +99,20 @@ The output goes to `<PRED>_judge/`:
 
 ## Licence
 
-The dataset and the fine-tuned weights are released under a non-commercial licence (TODO: exact
-licence, e.g. CC BY-NC 4.0). The fine-tuned weights are also subject to the licence of their base
-model. 
+- **Code.** Released under the [MIT License](LICENSE) (Copyright (c) 2026 Fundación CIDAUT), except `models/internvl`, which
+  comes from [InternVL](https://github.com/OpenGVLab/InternVL) and keeps its own license (also MIT).
+- **Dataset.** MEIGA is released under the
+  [MEIGA Non-Commercial Research License](https://huggingface.co/datasets/Cidaut/MEIGA/blob/main/LICENSE.md), for
+  non-commercial research only. Access is gated: accept the terms on the dataset page.
+- **Fine-tuned weights.** The LoRA adapters are released under the MEIGA Models Non-Commercial Research License
+  (`LICENSE.md` of each model repository in the [Cidaut](https://huggingface.co/Cidaut) organization). The base model keeps
+  its own license, which still applies (see the `NOTICE.md` of each repository).
+
+For commercial use, contact ikigai@cidaut.ai.
 
 ## Contact
 
-If you have any questions, please contact danfei@cidaut.es and marcos.conde@uni-wuerzburg.de
+If you have any questions, please contact danfei@cidaut.es and marcos.conde@cidaut.es
 
 ## Acknowledgements
 
