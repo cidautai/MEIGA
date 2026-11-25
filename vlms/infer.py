@@ -93,12 +93,12 @@ def load_items(a):
     gt = {s: load_gt(clips / f"diverse_{s}.jsonl") for s in a.subsets}
     items = []
     for ts in test_ts:
-        clean = clips / ts / "clean"
+        clean = clips / "clips" / ts / "clean"
         if not clean.is_dir():
             continue
         for video in sorted(clean.glob("*.mp4")):
             for sub in a.subsets:
-                v, qa = clips / ts / sub / video.name, gt[sub].get(video.name)
+                v, qa = clips / "clips" / ts / sub / video.name, gt[sub].get(video.name)
                 if qa is not None and v.exists():
                     items.append(dict(clip=video.name, subset=sub, video=v, qa=qa))
     return items

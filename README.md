@@ -37,10 +37,10 @@ data/MEIGA/
 ├── diverse_clean.jsonl          # GT of the clean clips
 ├── diverse_degraded.jsonl       # GT of the degraded clips (same questions)
 ├── metadata/<ts>.json           # clip metadata (daytime, difficulty, GPS, EV, amplitude and delay)
-└── <ts>/
-    ├── clean/<ts>_<i>.mp4       # clean clip
-    ├── degraded/<ts>_<i>.mp4    # real degraded clip
-    └── synthetic/<ts>_<i>.mp4   # the same clip, synthetically degraded
+└── clips/<ts>/
+          ├── clean/<ts>_<i>.mp4       # clean clip
+          ├── degraded/<ts>_<i>.mp4    # real degraded clip
+          └── synthetic/<ts>_<i>.mp4   # the same clip, synthetically degraded
 ```
 
 ## 3. Models and weights
@@ -51,13 +51,13 @@ Fine-tuned weights go in `weights/<model>-ft/`.
 
 | `MODEL` | Base weights | Fine-tuned weights |
 |---|---|---|
-| `internvl3-2b` | [OpenGVLab/InternVL3-2B](https://huggingface.co/OpenGVLab/InternVL3-2B) | TODO |
-| `qwen3.5-2b` | [Qwen/Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) | TODO |
-| `cosmos-reason2-2b` | [nvidia/Cosmos-Reason2-2B](https://huggingface.co/nvidia/Cosmos-Reason2-2B) | TODO |
-| `gemma-4-e2b` | [google/gemma-4-E2B-it](https://huggingface.co/google/gemma-4-E2B-it) | TODO |
-| `qwen-drive-4b` | [Qwen/Qwen-Drive-1.0-4B](https://huggingface.co/Qwen/Qwen-Drive-1.0-4B) | TODO |
-| `lfm3-vl-2b` | [LiquidAI/LFM3-VL-2B](https://huggingface.co/LiquidAI/LFM3-VL-2B) | TODO |
-| `ministral-3-3b` | [mistralai/Ministral-3-3B-Instruct-2512](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512) | TODO |
+| `internvl3-2b` | [OpenGVLab/InternVL3-2B](https://huggingface.co/OpenGVLab/InternVL3-2B) | [Cidaut/InternVL3-2b](https://huggingface.co/Cidaut/internvl3-2b-meiga-lora) |
+| `qwen3.5-2b` | [Qwen/Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) | [Cidaut/qwen3.5-2b](https://huggingface.co/Cidaut/qwen3.5-2b-meiga-lora) |
+| `cosmos-reason2-2b` | [nvidia/Cosmos-Reason2-2B](https://huggingface.co/nvidia/Cosmos-Reason2-2B) | [Cidaut/cosmos-reason2-2b](https://huggingface.co/Cidaut/cosmos-reason2-2b-meiga-lora) |
+| `gemma-4-e2b` | [google/gemma-4-E2B-it](https://huggingface.co/google/gemma-4-E2B-it) | [Cidaut/Gemma4-e2b](https://huggingface.co/Cidaut/gemma-4-e2b-meiga-lora) |
+| `qwen-drive-4b` | [Qwen/Qwen-Drive-1.0-4B](https://huggingface.co/Qwen/Qwen-Drive-1.0-4B) | [Cidaut/qwen-drive-1.0-4b](https://huggingface.co/Cidaut/qwen-drive-1.0-4b-meiga-lora) |
+| `lfm3-vl-2b` | [LiquidAI/LFM3-VL-2B](https://huggingface.co/LiquidAI/LFM3-VL-2B) | [Cidaut/lfm3-vl-2b](https://huggingface.co/Cidaut/lfm3-vl-2b-meiga-lora) |
+| `ministral-3-3b` | [mistralai/Ministral-3-3B-Instruct-2512](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512) | [Cidaut/Ministral-3-3b](https://huggingface.co/Cidaut/ministral-3-3b-meiga-lora) |
 
 ## 4. Inference
 
@@ -69,12 +69,7 @@ MODEL=qwen3.5-2b CLIPS_DIR=data/MEIGA bash infer.sh
 MODEL=qwen3.5-2b WEIGHTS=weights/qwen3.5-2b-ft FINETUNED=1 CLIPS_DIR=data/MEIGA bash infer.sh
 ```
 
-The answers are written to `outputs/<MODEL>[_finetuned]_clean.jsonl` and `outputs/<MODEL>[_finetuned]_degraded.jsonl`.
-
-- **Several GPUs:** `GPUS=0,1,2,3` runs one process per GPU.
-- **Output location:** `OUT_DIR` and `NAME` change it.
-- **Quick test:** `--limit 4`.
-- **Resuming:** relaunching the same command resumes an interrupted run.
+The answers are written to `outputs/<MODEL>[_finetuned]_{clean,degraded}.jsonl`.
 
 ## 5. Evaluation
 
@@ -90,12 +85,6 @@ The output goes to `<PRED>_judge/`:
 - `summary.txt`: the mean score per task, clean and degraded side by side.
 
 
-**Other models.** To score the answers of any other model, write two JSONL files,
-`<PRED>_clean.jsonl` and `<PRED>_degraded.jsonl`, in the GT format with the model's answers:
-
-```json
-{"clip": "<ts>_<i>.mp4", "answer": {"qa_pairs": [{"task_type": "counting", "question": "...", "answer": "<model's answer>"}, ...]}}
-```
 
 ## Citation
 
