@@ -7,6 +7,8 @@ Code of the MEIGA benchmark ([paper](https://arxiv.org/abs/XXXX.XXXXX)). A visio
 question-answering test set on the **clean** and on the **degraded** version of every clip
 (`infer.sh`). An LLM judge then scores every answer against the ground truth (GT) (`eval.sh`).
 
+<p align="center"><img src="assets/teaser_left.jpg" width="40.6%"> <img src="assets/teaser_mid.jpg" width="25.4%"> <img src="assets/teaser_right.jpg" width="32.4%"></p>
+
 ## 1. Installation
 
 You need one NVIDIA GPU with 32 GB (e.g. an RTX 5090) and Python 3.12.
