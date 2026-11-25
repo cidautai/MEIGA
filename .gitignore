@@ -1,0 +1,28 @@
+# ---- Data, weights and outputs (downloaded / generated locally) ------------------------
+data/
+weights/
+outputs/
+work_dirs/
+clips/
+
+# ---- Environments ----------------------------------------------------------------------
+.venv*/
+.env
+
+# ---- Python / editors ------------------------------------------------------------------
+__pycache__/
+*.pyc
+.claude/
+.vscode/
+.idea/
+.DS_Store
+
+# ----  Finetuning code ------------------------
+
+train.sh
+finetune/
+infer_all.sh
+vlms/infer_all.py
+vlms/answer_*.py
+vlms/README.md
+.env_example
