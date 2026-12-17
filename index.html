@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEIGA: Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions</title>
+  <meta name="description" content="MEIGA is a dataset and benchmark of 4,481 synchronized clean and physically degraded driving clips, with synthetic counterparts and question-answer pairs over 10 driving tasks, to measure the robustness of vision-language models to real camera degradations.">
+  <meta property="og:title" content="MEIGA: Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions">
+  <meta property="og:description" content="Paired clean / real degraded / synthetic driving clips to benchmark VLM robustness to camera degradations.">
+  <meta property="og:image" content="static/images/teaser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="static/images/favicon.svg?v=4" type="image/svg+xml">
+
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bulma/0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="static/css/index.css?v=20261124o">
+</head>
+<body>
+
+<!-- ===================================================== INTRO: header + scroll-driven teaser -->
+<section id="intro" class="intro">
+  <a href="#" class="intro-meiga" aria-label="MEIGA, back to top"><img src="static/images/logos/meiga.svg" alt=""><span class="intro-meiga-name">MEIGA</span></a>
+  <div class="intro-logos">
+    <a href="https://www.cidaut.es/" target="_blank" rel="noopener"><img src="static/images/logos/cidaut.svg" alt="Cidaut" class="logo-cidaut"></a>
+    <a href="https://www.nvidia.com/" target="_blank" rel="noopener"><img src="static/images/logos/nvidia.svg" alt="NVIDIA" class="logo-nvidia"></a>
+  </div>
+  <div class="intro-sticky">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+      <h1 class="subtitle is-3 publication-subtitle" id="paperTitle">
+        Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions
+      </h1>
+
+      <div class="is-size-5 publication-authors">
+        <span class="author-block"><a href="https://scholar.google.com/citations?user=hqbPn4YAAAAJ&hl=en&oi=ao" target="_blank">Daniel Feijoo</a><sup>1,2,†</sup>,</span>
+        <span class="author-block"><a href="https://scholar.google.com/citations?user=YXE2fY4AAAAJ&hl=en" target="_blank">Paula Garrido-Mellado</a><sup>1,2</sup>,</span>
+        <span class="author-block"><a href="https://scholar.google.com/citations?user=qsvxxhcAAAAJ&hl=en&oi=ao" target="_blank">Marcelo Sánchez</a><sup>3</sup>,</span>
+        <span class="author-block"><a href="https://scholar.google.com/citations?user=c6SJPnMAAAAJ&hl=en" target="_blank">Álvaro García</a><sup>1</sup>,</span>
+        <span class="author-block"><a href="https://scholar.google.com/citations?user=NtB1kjYAAAAJ&hl=en" target="_blank">Marcos V. Conde</a><sup>1,†</sup></span>
+      </div>
+
+      <div class="is-size-6 publication-affiliations">
+        <span class="affiliation-block"><sup>1</sup>Cidaut AI, Valladolid, Spain</span>
+        <span class="affiliation-block"><sup>2</sup>Department of Computer Science, Universidad de Valladolid, Spain</span>
+        <span class="affiliation-block"><sup>3</sup>NVAITC, Barcelona, Spain</span>
+      </div>
+      <div class="is-size-7 publication-notes"><sup>†</sup>Corresponding authors: <a href="mailto:danfei@cidaut.es">danfei@cidaut.es</a>, <a href="mailto:marcos.conde@cidaut.es">marcos.conde@cidaut.es</a></div>
+
+      <div class="publication-links">
+        <!-- TODO: arXiv URL once the preprint is public -->
+        <a href="#" target="_blank" class="button is-dark is-rounded link-button">
+          <span class="icon"><img src="static/images/logos/arxiv-logomark.svg" alt="" class="arxiv-mark"></span><span>arXiv</span>
+        </a>
+        <a href="https://github.com/cidautai/MEIGA" target="_blank" class="button is-dark is-rounded link-button">
+          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+        </a>
+        <a href="https://huggingface.co/datasets/Cidaut/MEIGA" target="_blank" class="button is-dark is-rounded link-button">
+          <span class="icon hf-icon">🤗</span><span>Dataset</span>
+        </a>
+      </div>
+    </div>
+    </div>
+
+    <div class="container is-max-widescreen teaser">
+      <div class="teaser-main">
+        <!-- 3x3 grid: one row per time of day (TEASER_SETS in gallery-data.js). -->
+        <div class="teaser-box">
+          <div class="teaser-row teaser-names">
+            <span></span>
+            <span class="tag stream-tag is-clean">Clean camera</span>
+            <span class="tag stream-tag is-real">Real degraded camera</span>
+            <span class="tag stream-tag is-synth">Synthetic counterpart</span>
+          </div>
+          <div class="teaser-stage" id="teaserStage"></div>
+        </div>
+        <div class="motion-bar">
+          <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+          <span>The real degraded clips contain <b>strong camera shake</b>, which may cause discomfort.</span>
+          <div class="motion-slot"></div>
+        </div>
+      </div>
+      <p class="teaser-caption has-text-centered">
+      <b>MEIGA</b> films each scene with a clean and a physically degraded camera at once, plus a synthetic counterpart: the degradation is the only difference.
+    </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== ABSTRACT -->
+<section class="section abstract-section" id="abstract">
+  <div class="container is-max-widescreen">
+    <div class="abstract-box">
+    <div class="abstract-layout">
+    <div class="abstract-text">
+    <h2 class="title is-3">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>
+        Cameras are a primary perception source in autonomous driving (AD), yet their physical limitations can produce
+        degraded images that compromise the robustness of downstream decision-making and planning. This paper studies the
+        robustness of Vision-Language Models (VLMs) to realistic camera degradations in AD. To this end, we propose a novel
+        data collection methodology based on a synchronized double-rig camera system that records the same scene
+        simultaneously with a clean and a degraded camera, the latter subject to controlled vibration and exposure changes.
+        With this system, we gather 4,481 pairs of clean and degraded driving clips, labelled by large-capacity VLMs through
+        a pipeline aligned with human annotation, which constitute our <b>MEIGA</b> dataset, covering 10 driving tasks
+        ranging from object existence to hazard detection. Using MEIGA, we benchmark 16 VLMs, from small models to
+        large-capacity ones, and show that all of them degrade on corrupted inputs. Finally, we show that small VLMs
+        finetuned on MEIGA match or surpass large VLMs, and that training on a mixture of clean, synthetic and real
+        degraded data yields the best results on degraded clips.
+      </p>
+    </div>
+    </div>
+    <div class="contrib-grid">
+      <h2 class="title is-3">Contributions</h2>
+      <div class="contrib-list">
+      <div class="contrib">
+        <span class="contrib-num"><i class="fas fa-video"></i></span>
+        <b>Real-world dataset</b>
+        <p>4,481 synchronized clean and physically degraded driving clip pairs, with synthetic counterparts and annotations over ten driving tasks.</p>
+      </div>
+      <div class="contrib">
+        <span class="contrib-num"><i class="fas fa-ruler-combined"></i></span>
+        <b>Robustness benchmark</b>
+        <p>A systematic evaluation of 16 VLMs under real camera degradations, with human-calibrated labels and metric.</p>
+      </div>
+      <div class="contrib">
+        <span class="contrib-num"><i class="fas fa-bolt"></i></span>
+        <b>Efficient adaptation</b>
+        <p>2–4B VLMs finetuned on a mix of real and synthetic degradations match or surpass models with hundreds of billions or trillions of parameters.</p>
+      </div>
+      </div>
+    </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== OVERVIEW FIGURE -->
+<section class="section overview-section">
+  <div class="container is-max-widescreen">
+    <figure class="figure-block overview-figure">
+      <!-- Three vector panels (from teaser/teaser_*.pdf) with a transparent text layer on top, so the text can be selected. -->
+      <div class="overview-panels" id="overviewPanels">
+        <div class="ov-panel" data-panel="left" style="--ar: 411.15 / 445.35; flex: 0.923">
+          <img src="static/images/overview/left.svg" alt="Paired clean and degraded frames for motion blur, under-exposure and over-exposure">
+        </div>
+        <div class="ov-panel" data-panel="mid" style="--ar: 252 / 436.31; flex: 0.578">
+          <img src="static/images/overview/mid.svg" alt="Clip frames and a question are tokenized and answered by a multimodal LLM">
+        </div>
+        <div class="ov-panel" data-panel="right" style="--ar: 322.56 / 437.61; flex: 0.737">
+          <img src="static/images/overview/right.svg" alt="Judge scores of Kimi K3, InternVL3-2B and InternVL3-2B + Ours, and our training scheme compared with previous works">
+        </div>
+      </div>
+      <figcaption>
+        <b>Overview.</b> Paired clean / degraded clips (left) are used to evaluate VLMs (middle) and to finetune small ones (right).
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================================================== DATASET -->
+<section class="section section-alt" id="dataset">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">The MEIGA Dataset</h2>
+    <h3 class="title is-4">Double-rig recording</h3>
+    <div class="content">
+      <p>
+        Two dashcams on separate windshield rigs record each scene at once. The degraded one is shaken by a servo, producing
+        <b>motion blur</b>, and its exposure is shifted between −2 and +2 EV, producing <b>under- and over-exposure</b>. Each
+        degraded clip also gets a <b>synthetic counterpart</b> with the same parameters. In total, 10.3 h of driving in northwestern
+        Spain, split into <b>3,558 train</b> and <b>923 test</b> clip pairs.
+      </p>
+    </div>
+    <figure class="figure-block">
+      <img data-src="static/images/setup.jpg?v=3" alt="Double-rig camera system, recorded routes, and clean / real / synthetic frames" class="lazy-img">
+      <figcaption>
+        <b>Setup.</b> Double-rig system and routes (left); clean, real and synthetic frames (right).
+      </figcaption>
+    </figure>
+
+    <div class="columns is-vcentered tasks-block">
+      <div class="column is-6">
+        <div class="chart-wrap"><canvas id="taskChart" role="img" aria-label="Donut chart of questions per task"></canvas></div>
+      </div>
+      <div class="column is-6">
+        <div class="content">
+          <h3 class="title is-4">Ten driving tasks</h3>
+          <p>
+            Qwen3.5-122B writes a global and a dense caption per clip and 5–9 questions grounded on them, from basic perception
+            to temporal understanding and driving reasoning.
+          </p>
+          <ul id="taskList" class="task-list"></ul>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="title is-4 dist-title">Clip distribution</h3>
+    <div id="distributions" class="distributions"></div>
+    <p class="dist-note">
+      Difficulty combines servo amplitude, delay and |EV|: easy recordings typically have τ ≈ 21 ms and |EV| ≈ 0.3, hard ones τ ≈ 10 ms and |EV| ≈ 1.6.
+    </p>
+  </div>
+</section>
+
+<!-- ===================================================== DEGRADATION GALLERY -->
+<section class="section" id="gallery">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Paired Degradations</h2>
+    <p class="has-text-centered section-intro">
+      Clean, real degraded and synthetic clips of the same scene, in sync. Pills give exposure (EV), servo amplitude (A) and delay (τ).
+    </p>
+    <div class="section-controls">
+      <div class="tabs is-toggle is-toggle-rounded gallery-tabs" id="galleryTabs"></div>
+      <div class="motion-slot"></div>
+    </div>
+    <div id="galleryPanes"></div>
+  </div>
+</section>
+
+<!-- ===================================================== RESULTS -->
+<section class="section section-alt" id="results">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Benchmark Results</h2>
+    <p class="has-text-centered section-intro">
+      Mean judge score (1–5) on the 923 test clips. In <i>Both</i>: <span class="v-clean">clean</span> / <span class="v-deg">degraded</span>. <b>Bold</b> = best; <span class="gt-chip">GT</span> = task labelled by that model (* = indicative).
+    </p>
+    <div class="results-toolbar">
+      <div class="buttons has-addons is-centered results-views" id="resultsViews"></div>
+    </div>
+    <div class="results-collapse is-collapsed" id="resultsCollapse">
+      <div class="table-container">
+        <table class="table is-fullwidth is-hoverable data-table results-table" id="resultsTable"></table>
+      </div>
+    </div>
+    <div class="results-toggle-wrap">
+      <button class="button is-small results-toggle" id="resultsToggle" aria-expanded="false" aria-controls="resultsCollapse">
+        <span>Show full table</span><span class="icon is-small"><i class="fas fa-chevron-down"></i></span>
+      </button>
+    </div>
+
+    <div class="columns findings">
+      <div class="column">
+        <div class="finding"><span class="finding-value">16 / 16</span>
+          <p>models score lower on real degraded clips than on clean ones overall.</p></div>
+      </div>
+      <div class="column">
+        <div class="finding"><span class="finding-value">3.69 → 4.26</span>
+          <p>InternVL3-2B on degraded clips after finetuning, above Cosmos 3 and Kimi K3 with 30–1500× fewer parameters.</p></div>
+      </div>
+      <div class="column">
+        <div class="finding"><span class="finding-value">Traffic signs</span>
+          <p>remain the hardest task: the large VLMs keep a clear advantage there, and motion direction and event order stay hard for all.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container is-max-desktop gap-chart-block">
+    <h3 class="title is-4 has-text-centered">Closing the gap with large VLMs</h3>
+    <p class="has-text-centered section-intro">
+      Degraded-clip score of InternVL3-2B before and after finetuning, against Kimi K3 (left) and Cosmos 3 (right).
+    </p>
+    <div class="gap-chart-wrap"><canvas id="gapChart" role="img" aria-label="Grouped bar chart of judge score per task for the best large VLM, InternVL3-2B zero-shot and InternVL3-2B finetuned"></canvas></div>
+  </div>
+</section>
+
+
+<!-- ===================================================== QUALITATIVE EXAMPLES -->
+<section class="section" id="examples-section">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Qualitative Examples</h2>
+    <p class="has-text-centered section-intro">
+      Real degraded test clips answered by InternVL3-2B zero-shot, Kimi K3 and InternVL3-2B finetuned on MEIGA (ours).
+    </p>
+    <div class="section-controls is-right"><div class="motion-slot"></div></div>
+    <div id="examples" class="examples-grid"></div>
+  </div>
+</section>
+
+<!-- ===================================================== BIBTEX -->
+<section class="section section-alt" id="BibTeX">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">BibTeX</h2>
+    <!-- TODO: add eprint / venue once available -->
+    <div class="bibtex-box">
+      <button class="bibtex-copy" id="copyBibtex" aria-label="Copy BibTeX" title="Copy">
+        <span class="icon is-small"><i class="far fa-copy"></i></span><span>Copy</span>
+      </button>
+<pre id="bibtex"><code>@article{feijoo2026meiga,
+  title   = {Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions},
+  author  = {Feijoo, Daniel and Garrido-Mellado, Paula and S{\'a}nchez, Marcelo and
+             Garc{\'i}a, {\'A}lvaro and Conde, Marcos V.},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================== FOOTER -->
+<footer class="footer">
+  <div class="container is-max-desktop">
+    <div class="content has-text-centered is-size-7">
+      <p>
+        The MEIGA dataset is released for non-commercial research under a custom license, with gated access on Hugging Face.
+        <!-- TODO: link to the final LICENSE once it is published -->
+      </p>
+      <p>
+        We acknowledge EuroHPC Joint Undertaking for awarding us access to MareNostrum5 at BSC, Spain
+        (project ID: EHPC-BEN-2026B05-087).
+      </p>
+      <p>
+        This website is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+        Its design is adapted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="static/js/data.js?v=20261124o"></script>
+<script src="static/js/gallery-data.js?v=20261124o"></script>
+<script src="static/js/overview-text.js?v=20261124o"></script>
+<script src="static/js/index.js?v=20261124o"></script>
+</body>
+</html>
