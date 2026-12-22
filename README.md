@@ -1,6 +1,6 @@
 # Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions
 
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/2612.34399)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.34399-b31b1b.svg)](https://arxiv.org/abs/2612.34399)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-MEIGA-yellow)](https://huggingface.co/datasets/Cidaut/MEIGA)
 
 Code of the MEIGA benchmark ([paper](https://arxiv.org/abs/2612.34399)). A vision-language model (VLM) answers the video
