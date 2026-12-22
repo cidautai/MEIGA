@@ -1,9 +1,9 @@
 # Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions
 
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/XXXX.XXXXX)
+[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b.svg)](https://arxiv.org/abs/2612.34399)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-MEIGA-yellow)](https://huggingface.co/datasets/Cidaut/MEIGA)
 
-Code of the MEIGA benchmark ([paper](https://arxiv.org/abs/XXXX.XXXXX)). A vision-language model (VLM) answers the video
+Code of the MEIGA benchmark ([paper](https://arxiv.org/abs/2612.34399)). A vision-language model (VLM) answers the video
 question-answering test set on the **clean** and on the **degraded** version of every clip
 (`infer.sh`). An LLM judge then scores every answer against the ground truth (GT) (`eval.sh`).
 
@@ -92,7 +92,7 @@ The output goes to `<PRED>_judge/`:
 @article{feijoo2026meiga,
   title   = {Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions},
   author  = {Feijoo, Daniel and Garrido-Mellado, Paula and Sanchez, Marcelo and Garcia, Alvaro and Conde, Marcos V.},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
+  journal = {arXiv preprint arXiv:2612.34399},
   year    = {2026}
 }
 ```
